@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginx
+  labels: #these labels belongs to replicaset resource
+    app: nginx
+    tier: frontend
+spec:
+  replicas: 3
+  selector: 
+    matchLabels:
+      app: nginx
+      tier: frontend
+  template: # from this it pod definition
+    metadata:
+      labels:
+        app: nginx
+        tier: frontend
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
